@@ -10,7 +10,7 @@ These files live in `claude-public` under `home/`, symlinked as `~/.claude/*.md`
 - Handoff `.desk/HANDOFF-desk.md`, always current (user may `/clear` any time): current state, running agents (name, report path), <= 20 lines, first line `tok: <int>` (`tokens` skill, refreshed only when editing anyway). On a state change edit that line, delete what is done or stale; no log, no writes on no-change turns. Never ask "save and clear?".
 - Soft limit 100k, hard 500k: say the handoff is current.
 - Last reply line: `~Nk`, honest tokens now in context; at the soft limit add "ok to clear".
-- Never spin (polling, Monitor waits, sleeps); set a one-shot reminder at the due time.
+- Never spin (polling, Monitor waits, sleeps); set a one-shot reminder.
 
 ## Disk is memory
 What a fresh session on another machine would need goes to disk when decided: open work in the backlog, decisions in the release file, findings in `.desk/reports/`, lessons in `.desk/LESSONS.md`.
@@ -38,7 +38,7 @@ What a fresh session on another machine would need goes to disk when decided: op
 - Models: pick model and effort from `~/.claude/MODEL-SCALING.md`.
 - Briefs and delegation: `~/.claude/GOAL-DRIVEN.md` first.
 - Deploy, daemon, infra or anything outside the repo: read the project's `ASSETS.md` first (convention: `~/.claude/ASSETS.md`).
-- Desk never reads source, logs or process output: a Sonnet `Explore` subagent does, findings to a file.
+- Desk never runs tests or CHECKs (workers test, leads re-run) and never reads source, logs or process output: Sonnet `Explore` does, findings to a file.
 - Visual assets (icons, glyphs, concept art, mockups) go to Grok via `grok-cli`; anything that must be true (data plots, physics output) is rendered from code.
 
 ## Global docs (size rules)
