@@ -18,8 +18,8 @@ MODEL: <id> · <effort>
 5. Read only the task's files. Subagents return conclusions, not file dumps.
 6. Model per `MODEL-SCALING.md`; Haiku is banned.
 7. On failure, append one lesson line to the project's `.desk/LESSONS.md` (not CLAUDE.md); on success write nothing.
-8. Final output: PASS/FAIL, CHECK result, diff stat; 5 lines max.
-9. The desk re-runs CHECK before stamping `done` (a worker's PASS is a claim) and rejects a diff outside FILES.
+8. Final output: PASS/FAIL, CHECK result, diff stat; 8 lines max.
+9. The lead (else desk) re-runs CHECK before stamping `done` (a worker's PASS is a claim) and rejects a diff outside FILES.
 
 ## Version goals
 A release file opens with 3–6 observable outcomes ("when vX.Y.Z ships, the app does …"), each with **Validate:** (its items' CHECKs plus one end-to-end proof), runnable at close (no "after 24 h"). The user signs them off before workers start. Every item names its goal, or is deferred. Human-only proof (device run) is stakeholder evidence, never blocks the tag.

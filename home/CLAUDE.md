@@ -7,7 +7,7 @@ These files live in `claude-public` under `home/`, symlinked as `~/.claude/*.md`
 ## Context
 - Pass paths, never bodies: write long output to a file, report the path.
 - Grep or read with offset/limit; `| tail -50`; `git diff --stat` first; never re-read what you just wrote.
-- Handoff `.desk/HANDOFF-desk.md`, always current (user may `/clear` any time): current state, <= 20 lines, first line `tok: <int>` (`tokens` skill, refreshed only when editing anyway). On a state change edit that line, delete what is done or stale; no log, no writes on no-change turns. Never ask "save and clear?".
+- Handoff `.desk/HANDOFF-desk.md`, always current (user may `/clear` any time): current state, running agents (name, report path), <= 20 lines, first line `tok: <int>` (`tokens` skill, refreshed only when editing anyway). On a state change edit that line, delete what is done or stale; no log, no writes on no-change turns. Never ask "save and clear?".
 - Soft limit 100k, hard 500k: say the handoff is current.
 - Last reply line: `~Nk`, honest tokens now in context; at the soft limit add "ok to clear".
 - Never spin (polling, Monitor waits, sleeps); set a one-shot reminder at the due time.
@@ -16,27 +16,27 @@ These files live in `claude-public` under `home/`, symlinked as `~/.claude/*.md`
 What a fresh session on another machine would need goes to disk when decided: open work in the backlog, decisions in the release file, findings in `.desk/reports/`, lessons in `.desk/LESSONS.md`.
 
 ## The desk
-- The user talks to the **desk** (repo-root session): it plans, keeps the backlog, picks models, spawns workers, re-runs CHECKs, merges, pushes; workers build. The user decides product, spend and anything outside the repo; the desk decides and writes down the technical rest.
-- Version, backlog, release, goal, watch and red-team phrases run the `backlog` skill. The project's `CLAUDE.md` has a `Version:` line naming version sources, intake, release files and stakeholder backlog.
+- The user talks to the **desk** (repo-root session): it plans, keeps the backlog, picks models, spawns leads, audits cleanup, pushes; leads merge; workers build. The user decides product, spend and anything outside the repo; the desk decides and writes down the technical rest.
+- Version, backlog, release, goal, watch and red-team phrases run the `backlog` skill.
 - Anything needing the user goes to the stakeholder file with a desk default and never blocks technical work, in every app.
 
 ## Workers
 - **Features must be finished**: work until DONE WHEN is met.
 - Exits: `done <date> (<commit>: <one-line proof>)` (if only time can prove it, also a watch row); `blocked <date> (<exact thing needed from the user>)`, no half-built code (finish a self-contained piece or revert).
-- Technical choices are the worker's, reasoned in the commit. Never fake, special-case or loosen a CHECK.
+- Technical choices are the worker's, reasoned in the commit.
 - Touch only the brief's files. `git commit -- <paths>` for own paths; never `add -A`, stash, reset or rebase others' work. Never push.
-- Worktree: trunk stays in the main checkout; a worker claims one slot of its lead's pool, reset detached at the lead's branch tip, branch `wt/<item>`, project slot setup; after the lead's CHECK the slot resets. The project file sets slot pattern, ceiling, setup.
-- Report `.desk/reports/<release>/worker-<lane>.md`, one row per task (status, commit, CHECK line, live proof). Final reply ≤ 8 lines.
+- Worktree: a worker claims one slot of its lead's pool (project file: pattern, ceiling, setup), reset detached at trunk tip, branch `wt/<item>`; after the lead's CHECK the slot resets.
+- Report `.desk/reports/<release>/worker-<lane>.md`, one row per task (status, commit, CHECK line, live proof); screenshots beside it by absolute path, never in a worktree. Final reply ≤ 8 lines.
 
 ## Tech lead
-- The **tech lead** (Sonnet) runs lanes through parallel worker subagents (max 3), re-runs each CHECK, merges to trunk. Only merges, STATUS stamps, reports; no code, no push.
-- Several leads (as scope grows): each may create its own warm worktree `<repo>-lead-<ver>` on `lead/<ver>`, own slot pool. Items list FILES, never shared between leads; seam files (config, contracts) change on trunk via the desk only. A lead merges trunk in, re-runs CHECKs, lands each green item on trunk, inactive until enabled.
-- Lead exit (self-managed): everything on trunk (`git log trunk..lead/<ver>` empty), then it removes its slots, worktree and branch.
-- Report `.desk/reports/<release>/techlead-<date>.md`; open questions to the stakeholder file with defaults; the desk reads it, pushes, answers the user. Fresh lead per batch or at 100k context: it saves open lanes to its report and stops; desk restarts it.
+- A **tech lead** (Sonnet) runs lanes through parallel worker subagents (max 3), re-runs each CHECK, lands on trunk, commits its STATUS stamps. Only merges, stamps, reports; no code, no push.
+- Leads (max 3) own disjoint component folders and slot pools; an item's FILES stay in its lead's folders; seam files (config, contracts) change on trunk via the desk only. Files pass between leads only by a desk message naming the landed item. New user items go to the owning lead by SendMessage.
+- Lead exit: every item on trunk (`git cherry`), stamps committed, then it removes its slots, worktrees and branches; the desk audits leftovers the same way before deleting.
+- Report `.desk/reports/<release>/techlead-<date>.md`; open questions to the stakeholder file with defaults. Fresh lead per batch or at 100k context: it saves open lanes to its report and stops.
 
 ## Pointers
 - Models: pick model and effort from `~/.claude/MODEL-SCALING.md`.
-- Briefs and delegation: read `~/.claude/GOAL-DRIVEN.md` first (DONE WHEN, CHECK, budget).
+- Briefs and delegation: `~/.claude/GOAL-DRIVEN.md` first.
 - Deploy, daemon, infra or anything outside the repo: read the project's `ASSETS.md` first (convention: `~/.claude/ASSETS.md`).
 - Desk never reads source, logs or process output: a Sonnet `Explore` subagent does, findings to a file.
 - Visual assets (icons, glyphs, concept art, mockups) go to Grok via `grok-cli`; anything that must be true (data plots, physics output) is rendered from code.
@@ -57,7 +57,7 @@ What a fresh session on another machine would need goes to disk when decided: op
 ## UX changes: adjust, don't rebuild
 - UI feedback is an **adjustment** (size, spacing, colour, label, order) of the named property only; keep the approved design.
 - **Rebuild** (new chart type, layout, widget) only when the user says so ("redesign", "replace", "different chart"). A weak design: say so in one line and ask; never rework unasked.
-- A screenshot the user likes is the spec; later passes diff against it.
+- Build from a user-approved mockup, recorded in the design doc; leads report every deviation from it.
 
 ## Code (lean)
 1. YAGNI: only today's need; no flags/hooks/abstractions for a maybe-future.
@@ -69,3 +69,4 @@ What a fresh session on another machine would need goes to disk when decided: op
 7. Boring tools: stdlib and existing deps first.
 8. Lean, not starved: a feature adds only what it needs to work; report LOC delta (`git diff --shortstat`), justify growth.
 9. Test behaviour at the public edge, not internals.
+10. A config default change migrates saved values and fixes tests pinning the old one, same commit.

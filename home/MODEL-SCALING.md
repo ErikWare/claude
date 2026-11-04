@@ -31,4 +31,4 @@ Model sets price per token, effort sets tokens: raise the model before maxing ef
 - **Fable briefs give the outcome, not steps**; Sonnet and Opus briefs stay prescriptive.
 - Judge cost per finished task, redos included.
 - Subagents never inherit Opus: `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` in `~/.claude/settings.json`, and `model` passed explicitly anyway.
-- Check real spend with `~/.claude/tools/tokens.py` about weekly; move rungs by the numbers.
+- Check real spend (`tokens` skill) weekly; move rungs by the numbers.
