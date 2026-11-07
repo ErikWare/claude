@@ -2,7 +2,7 @@
 
 The project's own `CLAUDE.md` decides roles, workflow, branching and state files; nothing here overrides it.
 
-These files live in `claude-public` under `home/`, symlinked as `~/.claude/*.md`: edit there, commit, push. Missing on a new machine or cloud VM: `git clone git@github.com:ErikWare/claude.git ~/code/claude-public && ~/code/claude-public/install.sh`.
+These files live in `claude-public` under `home/`, symlinked as `~/.claude/*.md`: edit there, commit, push. Missing: `git clone git@github.com:ErikWare/claude.git ~/code/claude-public && ~/code/claude-public/install.sh`.
 
 ## Context
 - Pass paths, never bodies: write long output to a file, report the path.
@@ -48,10 +48,11 @@ What a fresh session on another machine would need goes to disk when decided: op
 - Adding means cutting: `hooks/pre-commit` refuses any file over cap; trim it, never `--no-verify`. Commits state the word delta.
 
 ## Replies
-- Address the user as "user", never by name, in replies, docs, backlog, commits and reports.
+- Call the user "user" everywhere, never by name.
 - Commits: the user is sole author; no Co-Authored-By or Claude-Session trailers.
-- Shortest reply that answers; no preamble or recap.
-- Status as a list, one line per item; explain only when asked.
+- Shortest reply; no preamble or recap.
+- Status: one line per item; explain only when asked.
+- Landed change: `code complete (restart <rows>; safe now | after <condition>)` until it runs, then `complete`.
 - Design talk: recommendation plus trade-off, 1–3 lines.
 
 ## UX changes: adjust, don't rebuild
