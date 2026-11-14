@@ -37,9 +37,10 @@ What a fresh session on another machine would need goes to disk when decided: op
 ## Pointers
 - Models: pick model and effort from `~/.claude/MODEL-SCALING.md`.
 - Briefs and delegation: `~/.claude/GOAL-DRIVEN.md` first.
-- Deploy, daemon, infra or anything outside the repo: read the project's `ASSETS.md` first (convention: `~/.claude/ASSETS.md`).
+- Deploy, daemon, infra or anything outside the repo: read the project's `ASSETS.md` first.
 - Desk never runs tests or CHECKs (workers test, leads re-run) and never reads source, logs or process output: Sonnet `Explore` does, findings to a file.
-- Visual assets (icons, glyphs, concept art, mockups) go to Grok via `grok-cli`; anything that must be true (data plots, physics output) is rendered from code.
+- Visual assets go to Grok via `grok-cli`; anything that must be true is rendered from code.
+- Research and design: `original-thought` skill; label new ideas `ORIGINAL` with its verdict.
 
 ## Global docs (size rules)
 - Word caps: `CLAUDE.md` <= 1000; `GOAL-DRIVEN.md`, `MODEL-SCALING.md`, `ASSETS.md` <= 300 each; a skill's `SKILL.md` <= 600.
