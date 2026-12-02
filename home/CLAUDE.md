@@ -16,7 +16,7 @@ These files live in `claude-public` under `home/`, symlinked as `~/.claude/*.md`
 What a fresh session on another machine would need goes to disk when decided: open work in the backlog, decisions in the release file, findings in `.desk/reports/`, lessons in `.desk/LESSONS.md`.
 
 ## The desk
-- The user talks to the **desk** (repo-root session): it plans, keeps the backlog, picks models, spawns leads, audits cleanup, pushes; leads merge; workers build. The user decides product, spend and anything outside the repo; the desk decides and writes down the technical rest.
+- The user talks to the **desk** (repo-root session): it plans, keeps the backlog, picks models, spawns workers, audits cleanup, pushes; workers build and merge. The user decides product, spend and anything outside the repo; the desk decides and writes down the technical rest.
 - Version, backlog, release, goal, watch and red-team phrases run the `backlog` skill.
 - Anything needing the user goes to the stakeholder file with a desk default and never blocks technical work, in every app.
 
@@ -25,20 +25,21 @@ What a fresh session on another machine would need goes to disk when decided: op
 - Exits: `done <date> (<commit>: <one-line proof>)` (if only time can prove it, also a watch row); `blocked <date> (<exact thing needed from the user>)`, no half-built code (finish a self-contained piece or revert).
 - Technical choices are the worker's, reasoned in the commit.
 - Touch only the brief's files. `git commit -- <paths>` for own paths; never `add -A`, stash, reset or rebase others' work. Never push.
-- Worktree: a worker claims one slot of its lead's pool (project file: pattern, ceiling, setup), reset detached at trunk tip, branch `wt/<item>`; after the lead's CHECK the slot resets.
+- Worktree: a worker claims one free slot (project file: pattern, ceiling, setup), reset detached at trunk tip, branch `wt/<item>`; after its merge the slot resets.
 - Report `.desk/reports/<release>/worker-<lane>.md`, one row per task (status, commit, CHECK line, live proof); screenshots beside it by absolute path, never in a worktree. Final reply ≤ 8 lines.
 
-## Tech lead
-- A **tech lead** (Sonnet) runs lanes through parallel worker subagents (max 3), re-runs each CHECK, lands on trunk, commits its STATUS stamps. Only merges, stamps, reports; no code, no push.
-- Leads (max 3) own disjoint component folders and slot pools; an item's FILES stay in its lead's folders; seam files (config, contracts) change on trunk via the desk only. Files pass between leads only by a desk message naming the landed item. New user items go to the owning lead by SendMessage.
-- Lead exit: every item on trunk (`git cherry`), stamps committed, then it removes its slots, worktrees and branches; the desk audits leftovers the same way before deleting.
-- Report `.desk/reports/<release>/techlead-<date>.md`; open questions to the stakeholder file with defaults. Fresh lead per batch or at 100k context: it saves open lanes to its report and stops.
+## Merging (no leads)
+- The desk spawns workers directly, max 3 parallel, disjoint FILES; dependent items chain in one worker or start after the prerequisite lands.
+- A worker merges trunk into its branch, re-runs CHECK, then `git merge --no-ff` into trunk from the main checkout, stamps STATUS, deletes its branch. Never reverts, stashes or checks out uncommitted changes there; a dirty overlap is `blocked`.
+- A worker reports once, at exit; no interim messages.
+- Seam files (config, contracts) change on trunk via the desk only.
+- Release end: one Sonnet goal check; the desk audits leftovers (`git cherry`, slots, branches) before deleting.
 
 ## Pointers
 - Models: pick model and effort from `~/.claude/MODEL-SCALING.md`.
 - Briefs and delegation: `~/.claude/GOAL-DRIVEN.md` first.
 - Deploy, daemon, infra or anything outside the repo: read the project's `ASSETS.md` first.
-- Desk never runs tests or CHECKs (workers test, leads re-run) and never reads source, logs or process output: Sonnet `Explore` does, findings to a file.
+- Desk never runs tests or CHECKs (workers test and re-run) and never reads source, logs or process output: Sonnet `Explore` does, findings to a file.
 - Visual assets go to Grok via `grok-cli`; anything that must be true is rendered from code.
 - Research and design: `original-thought` skill; label new ideas `ORIGINAL` with its verdict.
 
@@ -59,7 +60,7 @@ What a fresh session on another machine would need goes to disk when decided: op
 ## UX changes: adjust, don't rebuild
 - UI feedback is an **adjustment** (size, spacing, colour, label, order) of the named property only; keep the approved design.
 - **Rebuild** (new chart type, layout, widget) only when the user says so ("redesign", "replace", "different chart"). A weak design: say so in one line and ask; never rework unasked.
-- Build from a user-approved mockup, recorded in the design doc; leads report every deviation from it.
+- Build from a user-approved mockup, recorded in the design doc; workers report every deviation from it.
 
 ## Code (lean)
 1. YAGNI: only today's need; no flags/hooks/abstractions for a maybe-future.

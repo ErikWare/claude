@@ -29,7 +29,7 @@ open release file: v<X.Y> (<n open> / <n total>)   or: none
 drift: <sources that disagree, or "none">
 ```
 - **"build a vX backlog" / "open vX.Y"** (Fable): carry open items (`moved <date> -> vX.Y <ID>`); obsolete pass (superseded, code gone, premise false; cite; unsure → open); fold in intake, gap analysis, merge duplicates (other `moved`); red-team before workers start. Bump versions only when the user says ship. Report `vX.Y opened: <carried> carried, <obsolete> obsolete, <new> new, <lanes> lanes` + path.
-- **"work on vX" / "kick it off"**: one background tech lead per folder set, one message; prompt: lead rules, its Lanes rows, Decisions, `NOW` items.
+- **"work on vX" / "kick it off"**: desk spawns workers from Lanes (max 3); prompt: brief, Decisions, `CLAUDE.md` "Merging".
 - **"also build vX+1"**: new finds to today's intake, not the open file; Fable consolidates vX+1 in parallel.
 - **"simplify review"**: post-release; findings to the next release.
 - **"red team it"**: independent agents attack plan or build: `.desk/reports/<release>/redteam-<topic>-<date>.md`; desk applies or rejects each in a line.
